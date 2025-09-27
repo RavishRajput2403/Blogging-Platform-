@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <%- include('partials/head') %>
+            <title>
+                  <%= blog.title %>
+            </title>
+            <style>
+                  body {
+                        background-color: #f5f7fa;
+                  }
+
+                  .blog-cover {
+                        width: 100%;
+                        max-height: 400px;
+                        object-fit: cover;
+                        border-radius: 10px;
+                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                  }
+
+                  .author-info,
+                  .comment {
+                        display: flex;
+                        align-items: center;
+                        margin-bottom: 15px;
+                  }
+
+                  .author-info img,
+                  .comment img {
+                        width: 50px;
+                        height: 50px;
+                        border-radius: 50%;
+                        margin-right: 10px;
+                        object-fit: cover;
+                        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                  }
+
+                  .card-comment {
+                        background-color: #fff;
+                        border-radius: 10px;
+                        padding: 15px;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                        margin-bottom: 10px;
+                  }
+
+                  .comment-text pre {
+                        margin: 0;
+                        white-space: pre-wrap;
+                  }
+
+                  .btn-primary {
+                        background: linear-gradient(90deg, #667eea, #764ba2);
+                        border: none;
+                  }
+
+                  .btn-primary:hover {
+                        background: linear-gradient(90deg, #764ba2, #667eea);
+                  }
+            </style>
+</head>
+
+<body>
+      <%- include('partials/nav') %>
+
+            <div class="container mt-5">
+                  <!-- Blog Content -->
+                  <div class="mb-4">
+                        <h1 class="mb-3">
+                              <%= blog.title %>
+                        </h1>
+                        <% if (blog.coverImageURL) { %>
+                              <img src="<%= blog.coverImageURL %>" alt="Cover Image" class="blog-cover mb-3">
+                              <% } %>
+                                    <p class="lead">
+                                          <%= blog.body %>
+                                    </p>
+                  </div>
+
+                  <!-- Author Info -->
+                  <div class="author-info mb-5">
+                        <% if (blog.createdBy.profileImageURL) { %>
+                              <img src="<%= blog.createdBy.profileImageURL %>" alt="Author">
+                              <% } %>
+                                    <strong>
+                                          <%= blog.createdBy.fullName %>
+                                    </strong>
+                  </div>
+
+                  <!-- Comments Section -->
+                  <div class="comments-section">
+                        <h3>Comments (<%= comments.length %>)</h3>
+
+                        <% if (locals.user) { %>
+                              <form action="/blog/comment/<%= blog._id %>" method="post" class="mb-4">
+                                    <textarea name="content" class="form-control mb-2" placeholder="Write a comment..."
+                                          required></textarea>
+                                    <button type="submit" class="btn btn-primary">Add Comment</button>
+                              </form>
+                              <% } %>
+
+                                    <% if (comments.length> 0) { %>
+                                          <% comments.forEach(comment=> { %>
+                                                <div class="card-comment">
+                                                      <div class="comment d-flex align-items-start">
+                                                            <% if (comment.createdBy.profileImageURL) { %>
+                                                                  <img src="<%= comment.createdBy.profileImageURL %>"
+                                                                        alt="Commenter">
+                                                                  <% } %>
+                                                                        <div class="comment-text">
+                                                                              <strong>
+                                                                                    <%= comment.createdBy.fullName %>
+                                                                              </strong>
+                                                                              <pre><%= comment.content %></pre>
+                                                                        </div>
+                                                      </div>
+                                                </div>
+                                                <% }) %>
+                                                      <% } else { %>
+                                                            <p>No comments yet. Be the first to comment!</p>
+                                                            <% } %>
+                  </div>
+            </div>
+
+            <%- include('partials/scripts') %>
+</body>
+
+</html>

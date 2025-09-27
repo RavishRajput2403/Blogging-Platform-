@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <%- include('partials/head') %>
+            <title>Signup</title>
+            <style>
+                  body {
+                        background-color: #f5f7fa;
+                  }
+
+                  .form-container {
+                        background-color: #fff;
+                        max-width: 450px;
+                        margin: 80px auto;
+                        padding: 30px;
+                        border-radius: 12px;
+                        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                  }
+
+                  .form-container h2 {
+                        text-align: center;
+                        margin-bottom: 25px;
+                  }
+
+                  .btn-primary {
+                        background: linear-gradient(90deg, #667eea, #764ba2);
+                        border: none;
+                        width: 100%;
+                        transition: all 0.3s ease;
+                  }
+
+                  .btn-primary:hover {
+                        background: linear-gradient(90deg, #764ba2, #667eea);
+                  }
+
+                  label {
+                        font-weight: 500;
+                  }
+
+                  input:focus {
+                        box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+                        border-color: #667eea;
+                  }
+            </style>
+</head>
+
+<body>
+      <%- include('partials/nav') %>
+
+            <div class="form-container">
+                  <h2>Signup</h2>
+                  <form action="/user/signup" method="post">
+                        <div class="mb-3">
+                              <label for="fullName" class="form-label">Full Name</label>
+                              <input type="text" class="form-control" id="fullName" name="fullName"
+                                    placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="mb-3">
+                              <label for="exampleInputEmail1" class="form-label">Email</label>
+                              <input name="email" type="email" class="form-control" id="exampleInputEmail1"
+                                    placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="mb-3">
+                              <label for="exampleInputPassword1" class="form-label">Password</label>
+                              <input name="password" type="password" class="form-control" id="exampleInputPassword1"
+                                    placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                  </form>
+            </div>
+
+            <%- include('partials/scripts') %>
+</body>
+
+</html>
